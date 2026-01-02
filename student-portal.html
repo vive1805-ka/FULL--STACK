@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👨‍🎓 Student Portal | KEC Hostel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #0a1931;
+            --secondary-blue: #1a365d;
+            --accent-blue: #2d46b9;
+            --success: #00b894;
+            --pending: #FFA726;
+            --approved: #4CAF50;
+            --rejected: #EF5350;
+            --white: #ffffff;
+            --light-bg: #f5f7fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: var(--light-bg);
+            color: #333;
+        }
+
+        /* Login Check */
+        .login-check {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 2000;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            height: 100vh;
+        }
+
+        .logo {
+            padding: 0 20px 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .logo h2 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 22px;
+        }
+
+        .menu-item {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+            color: white;
+            text-decoration: none;
+        }
+
+        .menu-item:hover,
+        .menu-item.active {
+            background: rgba(255, 255, 255, 0.1);
+            border-left-color: var(--success);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 250px;
+            padding: 20px;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .logout-btn {
+            padding: 8px 15px;
+            background: #f44336;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--accent-blue);
+            background: rgba(45, 70, 185, 0.1);
+        }
+
+        /* Leave Application Form */
+        .leave-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .section-header h2 {
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-control {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+        }
+
+        textarea.form-control {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            padding: 15px 30px;
+            background: var(--success);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            background: #00a085;
+            transform: translateY(-2px);
+        }
+
+        /* Leave Status */
+        .leave-status-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .status-badge {
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        .status-pending {
+            background: rgba(255, 167, 38, 0.1);
+            color: var(--pending);
+        }
+
+        .status-approved {
+            background: rgba(76, 175, 80, 0.1);
+            color: var(--approved);
+        }
+
+        .status-rejected {
+            background: rgba(239, 83, 80, 0.1);
+            color: var(--rejected);
+        }
+
+        .leaves-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .leaves-table th {
+            background: #f8f9fa;
+            padding: 15px;
+            text-align: left;
+            color: var(--primary-blue);
+            font-weight: 600;
+            border-bottom: 2px solid #eee;
+        }
+
+        .leaves-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 70px;
+            }
+
+            .sidebar .menu-text {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 70px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .top-bar {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Login Check -->
+    <div id="loginCheck" class="login-check">
+        <i class="fas fa-lock" style="font-size: 80px; color: var(--accent-blue); margin-bottom: 20px;"></i>
+        <h2>Access Denied</h2>
+        <p>Please login as student to access this portal</p>
+        <a href="student-login.html"
+            style="padding: 15px 30px; background: var(--accent-blue); color: white; text-decoration: none; border-radius: 8px; display: flex; align-items: center; gap: 10px; margin-top: 20px;">
+            <i class="fas fa-sign-in-alt"></i> Go to Student Login
+        </a>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div class="dashboard-container" id="dashboardContainer" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2><i class="fas fa-user-graduate"></i> <span class="menu-text">Student</span></h2>
+                <p class="menu-text" style="font-size: 12px; opacity: 0.8; margin-top: 5px; margin-left: 35px;">Portal
+                </p>
+            </div>
+
+            <a href="#dashboard" class="menu-item active" onclick="showSection('dashboard')">
+                <i class="fas fa-tachometer-alt"></i>
+                <span class="menu-text">Dashboard</span>
+            </a>
+
+            <a href="#leave" class="menu-item" onclick="showSection('leave')">
+                <i class="fas fa-calendar-check"></i>
+                <span class="menu-text">Leave Management</span>
+            </a>
+
+            <a href="complaint.html" class="menu-item">
+                <i class="fas fa-bullhorn"></i>
+                <span class="menu-text">Complaints</span>
+            </a>
+
+            <a href="food-menu.html" class="menu-item">
+                <i class="fas fa-utensils"></i>
+                <span class="menu-text">Food Menu</span>
+            </a>
+
+            <a href="student-login.html" class="menu-item" style="margin-top: auto;" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                <span class="menu-text">Logout</span>
+            </a>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <div class="user-profile">
+                        <div class="user-avatar" id="studentAvatar">S</div>
+                        <div>
+                            <div style="font-weight: 500;" id="studentName">Student Name</div>
+                            <div style="font-size: 12px; color: #666;" id="studentInfo">Room: --</div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div>
+                        <h3 style="color: #666; font-size: 12px; margin-bottom: 5px;">Total Leaves</h3>
+                        <div style="font-size: 28px; font-weight: bold; color: var(--primary-blue);" id="totalLeaves">0
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div>
+                        <h3 style="color: #666; font-size: 12px; margin-bottom: 5px;">Pending</h3>
+                        <div style="font-size: 28px; font-weight: bold; color: var(--pending);" id="pendingLeaves">0
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div>
+                        <h3 style="color: #666; font-size: 12px; margin-bottom: 5px;">Approved</h3>
+                        <div style="font-size: 28px; font-weight: bold; color: var(--approved);" id="approvedLeaves">0
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-times-circle"></i>
+                    </div>
+                    <div>
+                        <h3 style="color: #666; font-size: 12px; margin-bottom: 5px;">Rejected</h3>
+                        <div style="font-size: 28px; font-weight: bold; color: var(--rejected);" id="rejectedLeaves">0
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leave Application Form -->
+            <div class="leave-section" id="leaveSection">
+                <div class="section-header">
+                    <h2><i class="fas fa-plus-circle"></i> Apply for Leave</h2>
+                </div>
+
+                <form id="leaveForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label><i class="fas fa-calendar-day"></i> From Date *</label>
+                            <input type="date" class="form-control" id="fromDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-calendar-day"></i> To Date *</label>
+                            <input type="date" class="form-control" id="toDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-clock"></i> Number of Days *</label>
+                            <input type="number" class="form-control" id="days" min="1" max="30" required readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-tag"></i> Leave Type *</label>
+                            <select class="form-control" id="leaveType" required>
+                                <option value="">Select Leave Type</option>
+                                <option value="Emergency">Emergency Leave</option>
+                                <option value="Medical">Medical Leave</option>
+                                <option value="Personal">Personal Leave</option>
+                                <option value="Family">Family Function</option>
+                                <option value="Festival">Festival</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" style="grid-column: span 2;">
+                            <label><i class="fas fa-file-alt"></i> Reason for Leave *</label>
+                            <textarea class="form-control" id="reason"
+                                placeholder="Please mention the reason for leave in detail..." required></textarea>
+                        </div>
+
+                        <div class="form-group" style="grid-column: span 2;">
+                            <label><i class="fas fa-map-marker-alt"></i> Destination (Where will you go?) *</label>
+                            <input type="text" class="form-control" id="destination"
+                                placeholder="Enter destination address" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-phone"></i> Emergency Contact *</label>
+                            <input type="tel" class="form-control" id="emergencyContact"
+                                placeholder="Emergency contact number" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-user"></i> Contact Person *</label>
+                            <input type="text" class="form-control" id="contactPerson"
+                                placeholder="Name of contact person" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Submit Leave Application
+                    </button>
+                </form>
+            </div>
+
+            <!-- Leave Status -->
+            <div class="leave-status-section" id="statusSection">
+                <div class="section-header">
+                    <h2><i class="fas fa-history"></i> Leave Status History</h2>
+                </div>
+
+                <table class="leaves-table" id="leavesTable">
+                    <thead>
+                        <tr>
+                            <th>Leave ID</th>
+                            <th>Dates</th>
+                            <th>Type</th>
+                            <th>Parent Status</th>
+                            <th>Warden Status</th>
+                            <th>Applied On</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leavesTableBody">
+                        <!-- Leaves will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Check if student is logged in
+        document.addEventListener('DOMContentLoaded', function () {
+            const isLoggedIn = localStorage.getItem('studentLoggedIn') === 'true';
+            const studentId = localStorage.getItem('studentId');
+
+            if (isLoggedIn && studentId) {
+                document.getElementById('loginCheck').style.display = 'none';
+                document.getElementById('dashboardContainer').style.display = 'flex';
+
+                // Set student info
+                document.getElementById('studentName').textContent = localStorage.getItem('studentName') || 'Student';
+                document.getElementById('studentInfo').textContent = `Room: ${localStorage.getItem('studentRoom') || 'N/A'}`;
+                document.getElementById('studentAvatar').textContent = (localStorage.getItem('studentName') || 'S').charAt(0);
+
+                // Initialize leave management
+                initializeLeaveSystem();
+            } else {
+                document.getElementById('loginCheck').style.display = 'flex';
+                document.getElementById('dashboardContainer').style.display = 'none';
+            }
+        });
+
+        function initializeLeaveSystem() {
+            // Initialize localStorage for leaves
+            if (!localStorage.getItem('kec_leaves')) {
+                localStorage.setItem('kec_leaves', JSON.stringify([]));
+            }
+
+            // Update stats and table
+            updateLeaveStats();
+            loadLeavesTable();
+
+            // Setup date calculations
+            document.getElementById('fromDate').addEventListener('change', calculateDays);
+            document.getElementById('toDate').addEventListener('change', calculateDays);
+
+            // Setup form submission
+            document.getElementById('leaveForm').onsubmit = submitLeaveApplication;
+
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('fromDate').min = today;
+            document.getElementById('toDate').min = today;
+        }
+
+        function calculateDays() {
+            const fromDate = document.getElementById('fromDate').value;
+            const toDate = document.getElementById('toDate').value;
+
+            if (fromDate && toDate) {
+                const start = new Date(fromDate);
+                const end = new Date(toDate);
+                const diffTime = Math.abs(end - start);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
+
+                if (diffDays > 0) {
+                    document.getElementById('days').value = diffDays;
+
+                    // Set maximum date for toDate based on college rules (max 15 days)
+                    if (diffDays > 15) {
+                        alert('Maximum leave period is 15 days');
+                        const maxDate = new Date(start);
+                        maxDate.setDate(maxDate.getDate() + 14);
+                        document.getElementById('toDate').value = maxDate.toISOString().split('T')[0];
+                        document.getElementById('days').value = 15;
+                    }
+                }
+            }
+        }
+
+        function submitLeaveApplication(e) {
+            e.preventDefault();
+
+            const studentId = localStorage.getItem('studentId');
+            const studentName = localStorage.getItem('studentName');
+            const studentRoom = localStorage.getItem('studentRoom');
+            const parentId = localStorage.getItem('parentId');
+
+            // Validate form
+            const requiredFields = ['fromDate', 'toDate', 'leaveType', 'reason', 'destination', 'emergencyContact', 'contactPerson'];
+            let isValid = true;
+
+            requiredFields.forEach(field => {
+                const element = document.getElementById(field);
+                if (!element.value.trim()) {
+                    element.style.borderColor = '#f44336';
+                    isValid = false;
+
+                    element.oninput = function () {
+                        this.style.borderColor = '#ddd';
+                    };
+                }
+            });
+
+            if (!isValid) {
+                alert('Please fill all required fields');
+                return;
+            }
+
+            // Generate leave ID
+            const leaveId = 'LEAVE-' + Date.now().toString().substr(-6);
+
+            // Create leave application
+            const leaveApplication = {
+                id: leaveId,
+                studentId: studentId,
+                studentName: studentName,
+                studentRoom: studentRoom,
+                parentId: parentId,
+                fromDate: document.getElementById('fromDate').value,
+                toDate: document.getElementById('toDate').value,
+                days: document.getElementById('days').value,
+                type: document.getElementById('leaveType').value,
+                reason: document.getElementById('reason').value,
+                destination: document.getElementById('destination').value,
+                emergencyContact: document.getElementById('emergencyContact').value,
+                contactPerson: document.getElementById('contactPerson').value,
+                appliedDate: new Date().toISOString(),
+                parentStatus: 'pending',
+                wardenStatus: 'pending',
+                timeline: [
+                    {
+                        action: 'Leave Application Submitted',
+                        description: 'Leave application submitted by student',
+                        timestamp: new Date().toLocaleString(),
+                        by: studentName
+                    }
+                ]
+            };
+
+            // Save to localStorage
+            let leaves = JSON.parse(localStorage.getItem('kec_leaves')) || [];
+            leaves.push(leaveApplication);
+            localStorage.setItem('kec_leaves', JSON.stringify(leaves));
+
+            // Create notification for parent
+            createParentNotification(leaveApplication);
+
+            // Show success message
+            alert(`✅ Leave application ${leaveId} submitted successfully!\n\nYour leave request has been sent to your parent for approval.`);
+
+            // Reset form
+            document.getElementById('leaveForm').reset();
+
+            // Update stats and table
+            updateLeaveStats();
+            loadLeavesTable();
+        }
+
+        function createParentNotification(leave) {
+            let notifications = JSON.parse(localStorage.getItem('kec_parent_notifications')) || [];
+
+            notifications.push({
+                id: Date.now(),
+                leaveId: leave.id,
+                studentName: leave.studentName,
+                studentId: leave.studentId,
+                fromDate: leave.fromDate,
+                toDate: leave.toDate,
+                days: leave.days,
+                reason: leave.reason,
+                timestamp: new Date().toISOString(),
+                read: false,
+                action: 'approve_leave'
+            });
+
+            localStorage.setItem('kec_parent_notifications', JSON.stringify(notifications));
+
+            console.log(`📱 Notification sent to parent ${leave.parentId}`);
+        }
+
+        function updateLeaveStats() {
+            const studentId = localStorage.getItem('studentId');
+            const leaves = JSON.parse(localStorage.getItem('kec_leaves')) || [];
+            const studentLeaves = leaves.filter(l => l.studentId === studentId);
+
+            const total = studentLeaves.length;
+            const pending = studentLeaves.filter(l => l.parentStatus === 'pending' || l.wardenStatus === 'pending').length;
+            const approved = studentLeaves.filter(l => l.parentStatus === 'approved' && l.wardenStatus === 'approved').length;
+            const rejected = studentLeaves.filter(l => l.parentStatus === 'rejected' || l.wardenStatus === 'rejected').length;
+
+            document.getElementById('totalLeaves').textContent = total;
+            document.getElementById('pendingLeaves').textContent = pending;
+            document.getElementById('approvedLeaves').textContent = approved;
+            document.getElementById('rejectedLeaves').textContent = rejected;
+        }
+
+        function loadLeavesTable() {
+            const studentId = localStorage.getItem('studentId');
+            const leaves = JSON.parse(localStorage.getItem('kec_leaves')) || [];
+            const studentLeaves = leaves.filter(l => l.studentId === studentId);
+
+            const tableBody = document.getElementById('leavesTableBody');
+            tableBody.innerHTML = '';
+
+            if (studentLeaves.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 40px; color: #666;">
+                            <i class="fas fa-inbox" style="font-size: 48px; opacity: 0.3; margin-bottom: 15px;"></i>
+                            <p>No leave applications yet</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            // Sort by date (newest first)
+            studentLeaves.sort((a, b) => new Date(b.appliedDate) - new Date(a.appliedDate));
+
+            studentLeaves.forEach(leave => {
+                const row = document.createElement('tr');
+
+                // Parent status badge
+                let parentStatusClass = 'status-pending';
+                let parentStatusText = 'Pending';
+                if (leave.parentStatus === 'approved') {
+                    parentStatusClass = 'status-approved';
+                    parentStatusText = 'Approved';
+                } else if (leave.parentStatus === 'rejected') {
+                    parentStatusClass = 'status-rejected';
+                    parentStatusText = 'Rejected';
+                }
+
+                // Warden status badge
+                let wardenStatusClass = 'status-pending';
+                let wardenStatusText = 'Pending';
+                if (leave.wardenStatus === 'approved') {
+                    wardenStatusClass = 'status-approved';
+                    wardenStatusText = 'Approved';
+                } else if (leave.wardenStatus === 'rejected') {
+                    wardenStatusClass = 'status-rejected';
+                    wardenStatusText = 'Rejected';
+                }
+
+                // Format dates
+                const fromDate = new Date(leave.fromDate).toLocaleDateString('en-IN');
+                const toDate = new Date(leave.toDate).toLocaleDateString('en-IN');
+                const appliedDate = new Date(leave.appliedDate).toLocaleDateString('en-IN');
+
+                row.innerHTML = `
+                    <td><strong>${leave.id}</strong></td>
+                    <td>${fromDate} to ${toDate} (${leave.days} days)</td>
+                    <td>${leave.type}</td>
+                    <td><span class="status-badge ${parentStatusClass}">${parentStatusText}</span></td>
+                    <td><span class="status-badge ${wardenStatusClass}">${wardenStatusText}</span></td>
+                    <td>${appliedDate}</td>
+                `;
+
+                tableBody.appendChild(row);
+            });
+        }
+
+        function showSection(section) {
+            // For now, just highlight the clicked menu item
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        function logout() {
+            localStorage.removeItem('studentLoggedIn');
+            localStorage.removeItem('studentId');
+            localStorage.removeItem('studentName');
+            localStorage.removeItem('studentRoom');
+            localStorage.removeItem('parentId');
+            window.location.href = 'student-login.html';
+        }
+
+        // Auto-refresh every 10 seconds
+        setInterval(() => {
+            if (localStorage.getItem('studentLoggedIn') === 'true') {
+                updateLeaveStats();
+                loadLeavesTable();
+            }
+        }, 10000);
+    </script>
+</body>
+
+</html>

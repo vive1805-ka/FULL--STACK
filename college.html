@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kongu Engineering College</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, #1a3c8b, #2a5bd7);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            width: 70px;
+            height: 70px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1a3c8b;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 60, 139, 0.85), rgba(26, 60, 139, 0.9)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            opacity: 0.95;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #ff9800;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #e68900;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Main Content */
+        .content-section {
+            padding: 70px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: #1a3c8b;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: #ff9800;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Terms Section */
+        .terms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .term-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .term-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .term-header {
+            background-color: #1a3c8b;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .term-body {
+            padding: 25px;
+        }
+
+        .term-body ul {
+            list-style-position: inside;
+            margin-top: 15px;
+        }
+
+        .term-body li {
+            margin-bottom: 8px;
+            padding-left: 5px;
+        }
+
+        /* Table Section */
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 50px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        thead {
+            background-color: #1a3c8b;
+            color: white;
+        }
+
+        th,
+        td {
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tbody tr:hover {
+            background-color: #f5f9ff;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Form Section */
+        .form-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #1a3c8b;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #1a3c8b;
+            outline: none;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a3c8b;
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background-color: #ff9800;
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: #ff9800;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: #ff9800;
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .form-container {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <div class="logo-img">KEC</div>
+                <div class="logo-text">
+                    <h1>Kongu Engineering College</h1>
+                    <p>An Autonomous Institution | NBA Accredited | NAAC 'A++' Grade</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#terms">Academic Terms</a></li>
+                    <li><a href="#departments">Departments</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Excellence in Engineering Education</h2>
+            <p>Kongu Engineering College, one of the foremost multi professional research-led Institutions in India, is
+                internationally recognized for its excellence in teaching and research. With a sprawling campus of 167
+                acres, the college offers a transformative educational experience.</p>
+            <a href="#admission" class="btn">Apply for Admission 2024</a>
+        </div>
+    </section>
+
+    <!-- Academic Terms Section -->
+    <section class="content-section" id="terms">
+        <div class="container">
+            <h2 class="section-title">Academic Terms & Conditions</h2>
+            <p
+                style="text-align: center; margin-bottom: 40px; max-width: 900px; margin-left: auto; margin-right: auto;">
+                Kongu Engineering College follows a structured academic framework with clearly defined terms and
+                conditions to ensure academic integrity and student success.
+            </p>
+
+            <div class="terms-grid">
+                <div class="term-card">
+                    <div class="term-header">
+                        <h3>Admission Terms</h3>
+                    </div>
+                    <div class="term-body">
+                        <p>Terms related to student admissions and eligibility criteria:</p>
+                        <ul>
+                            <li>Minimum 60% marks in 10+2 examination</li>
+                            <li>Valid score in TNEA/Anna University counselling</li>
+                            <li>Submission of all original documents</li>
+                            <li>Payment of admission fee within stipulated time</li>
+                            <li>Medical fitness certificate requirement</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="term-card">
+                    <div class="term-header">
+                        <h3>Academic Regulations</h3>
+                    </div>
+                    <div class="term-body">
+                        <p>Terms governing academic performance and progression:</p>
+                        <ul>
+                            <li>Minimum 75% attendance requirement</li>
+                            <li>SGPA/CGPA based grading system</li>
+                            <li>Academic probation for underperformance</li>
+                            <li>Make-up examination policies</li>
+                            <li>Credit transfer and audit course options</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="term-card">
+                    <div class="term-header">
+                        <h3>Examination Terms</h3>
+                    </div>
+                    <div class="term-body">
+                        <p>Terms related to the conduct of examinations:</p>
+                        <ul>
+                            <li>Strict anti-malpractice regulations</li>
+                            <li>Internal assessment weightage: 25%</li>
+                            <li>End-semester examination weightage: 75%</li>
+                            <li>Revaluation and re-totalling procedures</li>
+                            <li>Supplementary examination schedule</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table Section -->
+            <h2 class="section-title">Academic Calendar 2024-2025</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Semester</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Exam Period</th>
+                            <th>Vacation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Odd Semester 2024</td>
+                            <td>01 Aug 2024</td>
+                            <td>30 Nov 2024</td>
+                            <td>01 Dec - 20 Dec 2024</td>
+                            <td>21 Dec - 05 Jan 2025</td>
+                        </tr>
+                        <tr>
+                            <td>Even Semester 2025</td>
+                            <td>06 Jan 2025</td>
+                            <td>30 Apr 2025</td>
+                            <td>01 May - 20 May 2025</td>
+                            <td>21 May - 31 Jul 2025</td>
+                        </tr>
+                        <tr>
+                            <td>Summer Term (Optional)</td>
+                            <td>01 Jun 2025</td>
+                            <td>15 Jul 2025</td>
+                            <td>16 Jul - 25 Jul 2025</td>
+                            <td>26 Jul - 31 Jul 2025</td>
+                        </tr>
+                        <tr>
+                            <td>Industrial Training</td>
+                            <td>01 Dec 2024</td>
+                            <td>31 Jan 2025</td>
+                            <td>Evaluation: 15 Feb 2025</td>
+                            <td>-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section class="content-section" id="admission" style="background-color: #f0f5ff;">
+        <div class="container">
+            <h2 class="section-title">Admission Inquiry Form</h2>
+            <p
+                style="text-align: center; margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                Interested in joining Kongu Engineering College? Please fill out the form below and our admission team
+                will contact you with detailed information.
+            </p>
+
+            <div class="form-container">
+                <form id="admissionForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" name="fullName" required
+                                placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required placeholder="Enter your email address">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="Enter your phone number">
+                        </div>
+                        <div class="form-group">
+                            <label for="course">Course Interested In *</label>
+                            <select id="course" name="course" required>
+                                <option value="" disabled selected>Select a course</option>
+                                <option value="cse">Computer Science & Engineering</option>
+                                <option value="ece">Electronics & Communication Engineering</option>
+                                <option value="mech">Mechanical Engineering</option>
+                                <option value="civil">Civil Engineering</option>
+                                <option value="it">Information Technology</option>
+                                <option value="eee">Electrical & Electronics Engineering</option>
+                                <option value="auto">Automobile Engineering</option>
+                                <option value="food">Food Technology</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="qualification">Educational Qualification *</label>
+                        <input type="text" id="qualification" name="qualification" required
+                            placeholder="e.g., 12th Standard / Diploma">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="percentage">Percentage/CGPA *</label>
+                            <input type="text" id="percentage" name="percentage" required
+                                placeholder="Enter your percentage/CGPA">
+                        </div>
+                        <div class="form-group">
+                            <label for="entrance">Entrance Exam</label>
+                            <select id="entrance" name="entrance">
+                                <option value="" selected>Select if applicable</option>
+                                <option value="tnea">TNEA</option>
+                                <option value="jee">JEE Main</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Additional Message</label>
+                        <textarea id="message" name="message" rows="4"
+                            placeholder="Any specific questions or information you'd like to share"></textarea>
+                    </div>
+
+                    <div class="form-group" style="text-align: center; margin-top: 30px;">
+                        <button type="submit" class="btn">Submit Inquiry</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Kongu Engineering College</h3>
+                    <p>Perundurai, Erode - 638060<br>Tamil Nadu, India</p>
+                    <p>Phone: +91-4294-226000</p>
+                    <p>Email: office@kongu.ac.in</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#terms">Academic Terms</a></li>
+                        <li><a href="#departments">Departments</a></li>
+                        <li><a href="#admission">Admissions</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Academic Departments</h3>
+                    <ul>
+                        <li><a href="#">Computer Science & Engineering</a></li>
+                        <li><a href="#">Electronics & Communication</a></li>
+                        <li><a href="#">Mechanical Engineering</a></li>
+                        <li><a href="#">Civil Engineering</a></li>
+                        <li><a href="#">Information Technology</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Important Information</h3>
+                    <ul>
+                        <li><a href="#">Academic Calendar</a></li>
+                        <li><a href="#">Examination Schedule</a></li>
+                        <li><a href="#">Fee Structure</a></li>
+                        <li><a href="#">Scholarships</a></li>
+                        <li><a href="#">Placement Cell</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2024 Kongu Engineering College. All Rights Reserved. | Designed for Educational Purpose</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Form submission handling
+        document.getElementById('admissionForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Get form values
+            const name = document.getElementById('fullName').value;
+            const course = document.getElementById('course').options[document.getElementById('course').selectedIndex].text;
+
+            // Show success message
+            alert(`Thank you ${name}! Your inquiry for ${course} has been submitted successfully. Our admission team will contact you within 48 hours.`);
+
+            // Reset form
+            document.getElementById('admissionForm').reset();
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a, .btn').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if (this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Add active class to navigation links on scroll
+        window.addEventListener('scroll', function () {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('nav a');
+
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

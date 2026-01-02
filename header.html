@@ -1,0 +1,23 @@
+<?php
+// header.php
+include "db.php";
+?>
+<header class="top-header">
+    <div class="header-container">
+        <h1>KEC Amaravathi Hostel</h1>
+        <p>Digital Hostel Management System</p>
+        <div class="auth-buttons">
+            <?php if(isset($_SESSION['student_id'])): ?>
+            <span>Welcome,
+                <?php echo $_SESSION['name']; ?>
+            </span>
+            <a href="dashboard.php" class="btn">Dashboard</a>
+            <a href="index.html" class="btn">Home</a>
+            <a href="logout.php" class="btn">Logout</a>
+            <?php else: ?>
+            <a href="index.html" class="btn">Home</a>
+            <a href="login.php" class="btn">Login</a>
+            <?php endif; ?>
+        </div>
+    </div>
+</header>

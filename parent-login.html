@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👨‍👩‍👧 Parent Login | KEC Hostel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #0a1931;
+            --secondary-blue: #1a365d;
+            --accent-blue: #2d46b9;
+            --success: #00b894;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo i {
+            font-size: 48px;
+            color: var(--accent-blue);
+            margin-bottom: 15px;
+        }
+
+        .logo h1 {
+            color: var(--primary-blue);
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .logo p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(45, 70, 185, 0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .demo-credentials {
+            background: #e3f2fd;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .demo-credentials h4 {
+            color: var(--accent-blue);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .demo-credentials p {
+            color: #666;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-error {
+            background: #ffebee;
+            color: #c62828;
+            border-left: 4px solid #c62828;
+        }
+
+        .alert-success {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border-left: 4px solid #2e7d32;
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 30px 20px;
+            }
+
+            .logo h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-container">
+        <a href="index.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back to Home
+        </a>
+
+        <div class="login-card">
+            <div class="logo">
+                <i class="fas fa-users"></i>
+                <h1>Parent Portal</h1>
+                <p>KEC Hostel Management System</p>
+            </div>
+
+            <div class="alert alert-error" id="errorAlert">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span id="errorMessage">Invalid credentials</span>
+            </div>
+
+            <div class="alert alert-success" id="successAlert">
+                <i class="fas fa-check-circle"></i>
+                <span>Login successful! Redirecting...</span>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Student ID / Parent ID</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-id-card"></i>
+                        <input type="text" class="form-control" id="parentId"
+                            placeholder="Enter student ID or parent ID" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-key"></i>
+                        <input type="password" class="form-control" id="password" placeholder="Enter your password"
+                            required>
+                    </div>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Login to Parent Portal
+                </button>
+            </form>
+
+            <div class="demo-credentials">
+                <h4><i class="fas fa-info-circle"></i> Demo Credentials</h4>
+                <p><strong>Student ID:</strong> KEC2023001</p>
+                <p><strong>Password:</strong> parent123</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Parent credentials (in real app, this would be from database)
+        const parentCredentials = {
+            'KEC2023001': {
+                password: 'parent123',
+                studentName: 'Rahul Sharma',
+                parentName: 'Mr. Sharma',
+                studentRoom: '205-Block A'
+            },
+            'P001': {
+                password: 'parent123',
+                studentName: 'Rahul Sharma',
+                parentName: 'Mr. Sharma',
+                studentRoom: '205-Block A'
+            },
+            'KEC2023002': {
+                password: 'parent123',
+                studentName: 'Priya Patel',
+                parentName: 'Mrs. Patel',
+                studentRoom: '112-Block B'
+            },
+            'P002': {
+                password: 'parent123',
+                studentName: 'Priya Patel',
+                parentName: 'Mrs. Patel',
+                studentRoom: '112-Block B'
+            }
+        };
+
+        document.getElementById('loginForm').onsubmit = function (e) {
+            e.preventDefault();
+
+            const parentId = document.getElementById('parentId').value.trim();
+            const password = document.getElementById('password').value;
+
+            // Hide previous alerts
+            document.getElementById('errorAlert').style.display = 'none';
+            document.getElementById('successAlert').style.display = 'none';
+
+            // Validate credentials
+            if (!parentId || !password) {
+                showError('Please enter both ID and password');
+                return;
+            }
+
+            if (parentCredentials[parentId] && parentCredentials[parentId].password === password) {
+                // Successful login
+                showSuccess();
+
+                // Save parent session
+                localStorage.setItem('parentLoggedIn', 'true');
+                localStorage.setItem('parentId', parentId);
+                localStorage.setItem('studentName', parentCredentials[parentId].studentName);
+                localStorage.setItem('parentName', parentCredentials[parentId].parentName);
+                localStorage.setItem('studentRoom', parentCredentials[parentId].studentRoom);
+
+                // Determine student ID
+                let studentId = parentId;
+                if (parentId.startsWith('P')) {
+                    // Find corresponding student ID
+                    for (const [id, data] of Object.entries(parentCredentials)) {
+                        if (!id.startsWith('P') && data.parentName === parentCredentials[parentId].parentName) {
+                            studentId = id;
+                            break;
+                        }
+                    }
+                }
+                localStorage.setItem('studentId', studentId);
+
+                // Redirect to parent portal after 1 second
+                setTimeout(() => {
+                    window.location.href = 'parent-portal.html';
+                }, 1000);
+            } else {
+                showError('Invalid ID or password');
+            }
+        };
+
+        function showError(message) {
+            const errorAlert = document.getElementById('errorAlert');
+            document.getElementById('errorMessage').textContent = message;
+            errorAlert.style.display = 'flex';
+
+            setTimeout(() => {
+                errorAlert.style.display = 'none';
+            }, 5000);
+        }
+
+        function showSuccess() {
+            const successAlert = document.getElementById('successAlert');
+            successAlert.style.display = 'flex';
+        }
+
+        // Auto-fill demo credentials for testing
+        document.getElementById('parentId').value = 'KEC2023001';
+        document.getElementById('password').value = 'parent123';
+    </script>
+</body>
+
+</html>

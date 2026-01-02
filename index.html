@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏠 KEC Hostel | Digital Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Add hover effect to About section features */
+        .feature {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-color: #4CAF50;
+        }
+
+        .feature i {
+            transition: all 0.3s ease;
+        }
+
+        .feature:hover i {
+            transform: scale(1.1);
+            color: #4CAF50;
+        }
+
+        .feature h3 {
+            transition: all 0.3s ease;
+        }
+
+        .feature:hover h3 {
+            color: #4CAF50;
+        }
+
+        /* Updated styles for Login and Register dropdowns */
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            background: white;
+            min-width: 200px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border-radius: 10px;
+            z-index: 1000;
+            padding: 10px 0;
+            margin-top: 10px;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-item {
+            padding: 12px 20px;
+            color: #333;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .dropdown-item:hover {
+            background: #f8f9fa;
+            color: #4CAF50;
+            padding-left: 25px;
+        }
+
+        /* Feature card hover effects */
+        .feature-card {
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-btn {
+            transition: all 0.3s ease;
+        }
+
+        .feature-btn:hover {
+            transform: translateX(5px);
+            background: #2d46b9;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- KEC HOSTEL Animation with Colorful Letters -->
+    <div class="welcome-animation" id="welcomeScreen">
+        <div class="animation-container">
+            <!-- K E C Letters -->
+            <div class="kec-text">
+                <span class="letter" style="--color: #FF6B6B; --delay: 0.1s">K</span>
+                <span class="letter" style="--color: #4ECDC4; --delay: 0.2s">E</span>
+                <span class="letter" style="--color: #FFD166; --delay: 0.3s">C</span>
+            </div>
+
+            <!-- H O S T E L Letters -->
+            <div class="hostel-text">
+                <span class="letter" style="--color: #06D6A0; --delay: 0.5s">H</span>
+                <span class="letter" style="--color: #118AB2; --delay: 0.6s">O</span>
+                <span class="letter" style="--color: #EF476F; --delay: 0.7s">S</span>
+                <span class="letter" style="--color: #7209B7; --delay: 0.8s">T</span>
+                <span class="letter" style="--color: #F15BB5; --delay: 0.9s">E</span>
+                <span class="letter" style="--color: #00BBF9; --delay: 1.0s">L</span>
+            </div>
+
+            <p class="subtitle">Digital Hostel Management Portal</p>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="logo">
+                    <i class="fas fa-university"></i>
+                    <div class="logo-text">
+                        <h1>KEC <span class="highlight">Hostel</span></h1>
+                        <p>Amaravathi Campus</p>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="navbar">
+                    <ul class="nav-links">
+                        <li><a href="#home" class="nav-link active"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="#about" class="nav-link"><i class="fas fa-info-circle"></i> About Us</a></li>
+
+                        <!-- Login Dropdown -->
+                        <li class="dropdown">
+                            <a href="#" class="nav-link dropdown-toggle">
+                                <i class="fas fa-sign-in-alt"></i> Login <i class="fas fa-chevron-down"></i>
+                            </a>
+                            <div class="dropdown-menu">
+                                <a href="student-login.html" class="dropdown-item">
+                                    <i class="fas fa-user-graduate"></i> Student Login
+                                </a>
+                                <a href="warden-login.html" class="dropdown-item">
+                                    <i class="fas fa-user-shield"></i> Warden Login
+                                </a>
+                                <a href="parent-login.html" class="dropdown-item">
+                                    <i class="fas fa-users"></i> Parent Login
+                                </a>
+                                <a href="#" class="dropdown-item">
+                                    <i class="fas fa-user-cog"></i> Admin Login
+                                </a>
+                            </div>
+                        </li>
+
+                        <!-- Register Dropdown -->
+                        <li class="dropdown">
+                            <a href="#" class="nav-link dropdown-toggle">
+                                <i class="fas fa-user-plus"></i> Register <i class="fas fa-chevron-down"></i>
+                            </a>
+                            <div class="dropdown-menu">
+                                <a href="student-register.html" class="dropdown-item">
+                                    <i class="fas fa-user-graduate"></i> Student Register
+                                </a>
+                                <a href="parent-register.html" class="dropdown-item">
+                                    <i class="fas fa-users"></i> Parent Register
+                                </a>
+                                <a href="warden-register.html" class="dropdown-item">
+                                    <i class="fas fa-user-shield"></i> Warden Register
+                                </a>
+                            </div>
+                        </li>
+
+                        <li><a href="#contact" class="nav-link"><i class="fas fa-phone"></i> Contact Us</a></li>
+                        <li><a href="#explore-features" class="nav-link"><i class="fas fa-star"></i> Explore
+                                Features</a></li>
+                    </ul>
+                </nav>
+
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1 class="hero-title">
+                            <span class="title-word">Safe</span>
+                            <span class="title-dot">•</span>
+                            <span class="title-word">Smart</span>
+                            <span class="title-dot">•</span>
+                            <span class="title-word">Student-Friendly</span>
+                        </h1>
+
+                        <p class="hero-description">
+                            A digital solution for hostel leave approval, food menu visibility,
+                            and complaint management — reducing stress for students and wardens.
+                        </p>
+
+                        <!-- Rooms Status -->
+                        <div class="rooms-status">
+                            <div class="status-card">
+                                <i class="fas fa-building"></i>
+                                <div class="status-info">
+                                    <h3>Total Rooms</h3>
+                                    <span class="count">150</span>
+                                </div>
+                            </div>
+                            <div class="status-card">
+                                <i class="fas fa-bed"></i>
+                                <div class="status-info">
+                                    <h3>Allotted Rooms</h3>
+                                    <span class="count allotted">120</span>
+                                </div>
+                            </div>
+                            <div class="status-card">
+                                <i class="fas fa-door-open"></i>
+                                <div class="status-info">
+                                    <h3>Empty Rooms</h3>
+                                    <span class="count empty">30</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Access Buttons -->
+                        <div class="rooms-status" style="margin-top: 20px;">
+                            <div class="status-card" onclick="window.location.href='student-login.html'"
+                                style="cursor: pointer;">
+                                <i class="fas fa-user-graduate" style="color: #4CAF50;"></i>
+                                <div class="status-info">
+                                    <h3>Student Portal</h3>
+                                    <span class="count">Access</span>
+                                </div>
+                            </div>
+                            <div class="status-card" onclick="window.location.href='parent-login.html'"
+                                style="cursor: pointer;">
+                                <i class="fas fa-users" style="color: #2196F3;"></i>
+                                <div class="status-info">
+                                    <h3>Parent Portal</h3>
+                                    <span class="count">Access</span>
+                                </div>
+                            </div>
+                            <div class="status-card" onclick="window.location.href='warden-login.html'"
+                                style="cursor: pointer;">
+                                <i class="fas fa-user-shield" style="color: #FF9800;"></i>
+                                <div class="status-info">
+                                    <h3>Warden Portal</h3>
+                                    <span class="count">Access</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="hero-buttons">
+                            <a href="#explore-features" class="btn btn-primary">
+                                <i class="fas fa-star"></i> Explore Features
+                            </a>
+                            <a href="#contact" class="btn btn-secondary">
+                                <i class="fas fa-phone"></i> Contact Now
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="hero-image">
+                        <div class="image-container" id="imageContainer">
+                            <img src="https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                                alt="KEC Hostel" class="main-image">
+                            <div class="image-overlay">
+                                <div class="overlay-content">
+                                    <i class="fas fa-magic"></i>
+                                    <p>Click for Animation!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Explore Features Section -->
+        <section class="explore-features" id="explore-features">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fas fa-star"></i> Explore Our Features</h2>
+                    <p>Discover our comprehensive digital solutions for hostel management</p>
+                </div>
+
+                <div class="features-grid">
+                    <!-- Leave Management -->
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <h3>Leave Management</h3>
+                        <p>Apply for leaves online with instant approval system. Track status in real-time with
+                            notifications.</p>
+                        <div class="feature-details">
+                            <ul>
+                                <li><i class="fas fa-check"></i> Online leave application</li>
+                                <li><i class="fas fa-check"></i> Student → Parent → Warden workflow</li>
+                                <li><i class="fas fa-check"></i> Real-time status tracking</li>
+                                <li><i class="fas fa-check"></i> Automated notifications</li>
+                            </ul>
+                        </div>
+                        <div class="feature-buttons" style="display: flex; gap: 10px; margin-top: 20px;">
+                            <a href="student-login.html" class="feature-btn" style="flex: 1;">
+                                <i class="fas fa-user-graduate"></i> Student Login
+                            </a>
+                            <a href="parent-login.html" class="feature-btn" style="flex: 1; background: #2196F3;">
+                                <i class="fas fa-users"></i> Parent Login
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Food Menu -->
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <h3>Food Menu</h3>
+                        <p>View weekly food menu with nutritional information. Get daily updates and special diet
+                            options.</p>
+                        <div class="feature-details">
+                            <ul>
+                                <li><i class="fas fa-check"></i> Weekly menu display</li>
+                                <li><i class="fas fa-check"></i> Nutritional information</li>
+                                <li><i class="fas fa-check"></i> Special diet plans</li>
+                                <li><i class="fas fa-check"></i> Feedback system</li>
+                            </ul>
+                        </div>
+                        <a href="food-menu.html" class="feature-btn">
+                            <i class="fas fa-arrow-right"></i> View Food Menu
+                        </a>
+                    </div>
+
+                    <!-- Complaints Management -->
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <h3>Complaints & Issues</h3>
+                        <p>Report hostel issues digitally. Upload photos of damages. Track resolution status with
+                            priority support.</p>
+                        <div class="feature-details">
+                            <ul>
+                                <li><i class="fas fa-check"></i> Digital complaint submission</li>
+                                <li><i class="fas fa-check"></i> Photo upload facility</li>
+                                <li><i class="fas fa-check"></i> Priority tracking</li>
+                                <li><i class="fas fa-check"></i> Real-time updates</li>
+                            </ul>
+                        </div>
+                        <div class="feature-buttons" style="display: flex; gap: 10px; margin-top: 20px;">
+                            <a href="complaint.html" class="feature-btn" style="flex: 1;">
+                                <i class="fas fa-bullhorn"></i> Report Issue
+                            </a>
+                            <a href="resolved-complaints.html" class="feature-btn"
+                                style="flex: 1; background: #4CAF50;">
+                                <i class="fas fa-check-circle"></i> View Resolved
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about" id="about">
+            <div class="container">
+                <div class="about-content">
+                    <h2><i class="fas fa-info-circle"></i> About KEC Hostel</h2>
+                    <p>KEC Hostel provides state-of-the-art accommodation with modern facilities,
+                        high-speed internet, recreational areas, and a safe environment for students.</p>
+
+                    <div class="features-grid">
+                        <!-- Features with hover effects -->
+                        <div class="feature">
+                            <i class="fas fa-wifi"></i>
+                            <h3>High-Speed WiFi</h3>
+                            <p>24/7 internet access throughout campus</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-dumbbell"></i>
+                            <h3>Gym & Sports</h3>
+                            <p>Modern fitness equipment and sports facilities</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-book"></i>
+                            <h3>Study Rooms</h3>
+                            <p>24/7 study facilities with AC</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-shield-alt"></i>
+                            <h3>Security</h3>
+                            <p>24/7 CCTV surveillance and security</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact" id="contact">
+            <div class="container">
+                <div class="contact-content">
+                    <h2><i class="fas fa-phone"></i> Contact Us</h2>
+                    <div class="contact-grid">
+                        <div class="contact-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <h3>Phone Numbers</h3>
+                            <p>Warden: +91 98765 43210</p>
+                            <p>Emergency: +91 12345 67890</p>
+                            <p>Office: +91 54321 09876</p>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <h3>Email Address</h3>
+                            <p>hostel@kecamaravathi.edu.in</p>
+                            <p>support@kecamaravathi.edu.in</p>
+                            <p>complaints@kecamaravathi.edu.in</p>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <h3>Location</h3>
+                            <p>KEC Amaravathi Hostel,</p>
+                            <p>Kongu Engineering College Campus,</p>
+                            <p>Perundurai, Erode, Tamil Nadu</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <p>&copy; 2025 KEC Amaravathi Hostel | Digital Management System</p>
+                <p class="footer-links">
+                    <a href="#home">Home</a> |
+                    <a href="#about">About</a> |
+                    <a href="#explore-features">Features</a> |
+                    <a href="#contact">Contact</a> |
+                    <a href="student-login.html">Student Login</a> |
+                    <a href="parent-login.html">Parent Login</a> |
+                    <a href="warden-login.html">Warden Login</a>
+                </p>
+                <p style="margin-top: 15px; font-size: 0.9rem; color: #666;">
+                    <i class="fas fa-exclamation-circle"></i> All portals require login access
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Welcome animation
+        document.addEventListener('DOMContentLoaded', function () {
+            setTimeout(() => {
+                document.getElementById('welcomeScreen').style.display = 'none';
+                document.getElementById('mainContent').style.display = 'block';
+            }, 3000);
+
+            // Image animation on click
+            document.getElementById('imageContainer').addEventListener('click', function () {
+                this.classList.toggle('animated');
+                const img = this.querySelector('.main-image');
+                img.style.transform = img.style.transform === 'scale(1.1) rotate(5deg)' ?
+                    'scale(1) rotate(0deg)' : 'scale(1.1) rotate(5deg)';
+            });
+
+            // Mobile menu toggle
+            document.querySelector('.mobile-menu-btn').addEventListener('click', function () {
+                document.querySelector('.nav-links').classList.toggle('active');
+            });
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+
+                        // Update active nav link
+                        document.querySelectorAll('.nav-link').forEach(link => {
+                            link.classList.remove('active');
+                        });
+                        this.classList.add('active');
+                    }
+                });
+            });
+
+            // Initialize localStorage for all systems
+            initializeLocalStorage();
+
+            // Show portal access based on login status
+            checkLoginStatus();
+        });
+
+        function initializeLocalStorage() {
+            // Initialize complaint system
+            if (!localStorage.getItem('kec_complaints')) {
+                localStorage.setItem('kec_complaints', JSON.stringify([]));
+            }
+
+            // Initialize leave system
+            if (!localStorage.getItem('kec_leaves')) {
+                localStorage.setItem('kec_leaves', JSON.stringify([]));
+            }
+
+            // Initialize parent notifications
+            if (!localStorage.getItem('kec_parent_notifications')) {
+                localStorage.setItem('kec_parent_notifications', JSON.stringify([]));
+            }
+
+            // Initialize warden notifications
+            if (!localStorage.getItem('kec_warden_notifications')) {
+                localStorage.setItem('kec_warden_notifications', JSON.stringify([]));
+            }
+
+            // Initialize student notifications
+            if (!localStorage.getItem('kec_student_notifications')) {
+                localStorage.setItem('kec_student_notifications', JSON.stringify([]));
+            }
+
+            console.log('LocalStorage initialized for all systems');
+        }
+
+        function checkLoginStatus() {
+            const isStudentLoggedIn = localStorage.getItem('studentLoggedIn') === 'true';
+            const isParentLoggedIn = localStorage.getItem('parentLoggedIn') === 'true';
+            const isWardenLoggedIn = localStorage.getItem('wardenLoggedIn') === 'true';
+
+            // Update navigation based on login status
+            const loginDropdown = document.querySelector('.dropdown-menu');
+
+            if (isStudentLoggedIn) {
+                // Student is logged in
+                const studentName = localStorage.getItem('studentName') || 'Student';
+                document.querySelector('.dropdown-toggle').innerHTML = `
+                    <i class="fas fa-user-graduate"></i> ${studentName} <i class="fas fa-chevron-down"></i>
+                `;
+
+                // Update dropdown items
+                loginDropdown.innerHTML = `
+                    <a href="student-portal.html" class="dropdown-item">
+                        <i class="fas fa-tachometer-alt"></i> Student Portal
+                    </a>
+                    <a href="student-login.html" class="dropdown-item" onclick="logout('student')">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                `;
+            } else if (isParentLoggedIn) {
+                // Parent is logged in
+                const parentName = localStorage.getItem('parentName') || 'Parent';
+                document.querySelector('.dropdown-toggle').innerHTML = `
+                    <i class="fas fa-users"></i> ${parentName} <i class="fas fa-chevron-down"></i>
+                `;
+
+                // Update dropdown items
+                loginDropdown.innerHTML = `
+                    <a href="parent-portal.html" class="dropdown-item">
+                        <i class="fas fa-tachometer-alt"></i> Parent Portal
+                    </a>
+                    <a href="parent-login.html" class="dropdown-item" onclick="logout('parent')">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                `;
+            } else if (isWardenLoggedIn) {
+                // Warden is logged in
+                const wardenId = localStorage.getItem('wardenId') || 'Warden';
+                document.querySelector('.dropdown-toggle').innerHTML = `
+                    <i class="fas fa-user-shield"></i> ${wardenId} <i class="fas fa-chevron-down"></i>
+                `;
+
+                // Update dropdown items
+                loginDropdown.innerHTML = `
+                    <a href="warden-dashboard.html" class="dropdown-item">
+                        <i class="fas fa-tachometer-alt"></i> Warden Dashboard
+                    </a>
+                    <a href="warden-login.html" class="dropdown-item" onclick="logout('warden')">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                `;
+            }
+        }
+
+        function logout(type) {
+            switch (type) {
+                case 'student':
+                    localStorage.removeItem('studentLoggedIn');
+                    localStorage.removeItem('studentId');
+                    localStorage.removeItem('studentName');
+                    localStorage.removeItem('studentRoom');
+                    localStorage.removeItem('parentId');
+                    break;
+                case 'parent':
+                    localStorage.removeItem('parentLoggedIn');
+                    localStorage.removeItem('parentId');
+                    localStorage.removeItem('studentName');
+                    localStorage.removeItem('parentName');
+                    localStorage.removeItem('studentRoom');
+                    localStorage.removeItem('studentId');
+                    break;
+                case 'warden':
+                    localStorage.removeItem('wardenLoggedIn');
+                    localStorage.removeItem('wardenId');
+                    break;
+            }
+
+            // Reload page to update navigation
+            setTimeout(() => {
+                window.location.reload();
+            }, 100);
+        }
+
+        // Update active nav link on scroll
+        window.addEventListener('scroll', function () {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

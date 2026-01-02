@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Lost & Found | Hostel</title>
+    <link rel="stylesheet" href="lost-found.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>Lost & Found</h1>
+        <p>View lost items reported by hostel students</p>
+    </header>
+
+    <div class="top-actions">
+        <a href="report-lost.html" class="report-btn">➕ Report Lost Item</a>
+    </div>
+    <!-- MESSAGE MODAL -->
+    <div id="messageModal" class="modal">
+        <div class="modal-content">
+            <h3>Send Message to Owner</h3>
+
+            <textarea id="finderMessage" placeholder="Enter your message..." rows="4"></textarea>
+
+            <button onclick="sendMessage()">Send Message</button>
+            <button class="close-btn" onclick="closeModal()">Cancel</button>
+        </div>
+    </div>
+
+    <section class="items-grid" id="itemsGrid">
+        <!-- Lost items will appear here -->
+    </section>
+
+    <script src="lost-found.js"></script>
+    <script>loadLostItems();</script>
+</body>
+
+</html>

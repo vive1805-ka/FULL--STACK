@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👨‍🏫 Warden Dashboard | KEC Hostel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --dark-blue: #0a1931;
+            --navy-blue: #1a365d;
+            --royal-blue: #2d46b9;
+            --light-blue: #4a90e2;
+            --accent: #00b894;
+            --light: #f8f9fa;
+            --gradient: linear-gradient(135deg, var(--dark-blue), var(--royal-blue));
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --card-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --pending: #FFA726;
+            --inprogress: #42A5F5;
+            --resolved: #4CAF50;
+            --rejected: #EF5350;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f5f7fa;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 32px;
+            color: var(--royal-blue);
+        }
+
+        .logo-text h1 {
+            font-size: 24px;
+            color: var(--dark-blue);
+        }
+
+        .logo-text p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .pending-bg {
+            background: rgba(255, 167, 38, 0.1);
+            color: var(--pending);
+        }
+
+        .inprogress-bg {
+            background: rgba(66, 165, 245, 0.1);
+            color: var(--inprogress);
+        }
+
+        .resolved-bg {
+            background: rgba(76, 175, 80, 0.1);
+            color: var(--resolved);
+        }
+
+        .total-bg {
+            background: rgba(45, 70, 185, 0.1);
+            color: var(--royal-blue);
+        }
+
+        .stat-info h3 {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--dark-blue);
+        }
+
+        /* Complaints Table */
+        .complaints-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .section-header h2 {
+            color: var(--dark-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-btn.active {
+            background: var(--royal-blue);
+            color: white;
+            border-color: var(--royal-blue);
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f8f9fa;
+            padding: 15px;
+            text-align: left;
+            color: var(--dark-blue);
+            font-weight: 600;
+            border-bottom: 2px solid #eee;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            vertical-align: middle;
+        }
+
+        .status-badge {
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        .status-pending {
+            background: rgba(255, 167, 38, 0.1);
+            color: var(--pending);
+        }
+
+        .status-inprogress {
+            background: rgba(66, 165, 245, 0.1);
+            color: var(--inprogress);
+        }
+
+        .status-resolved {
+            background: rgba(76, 175, 80, 0.1);
+            color: var(--resolved);
+        }
+
+        .status-rejected {
+            background: rgba(239, 83, 80, 0.1);
+            color: var(--rejected);
+        }
+
+        .priority-badge {
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: 500;
+            color: white;
+        }
+
+        .priority-low {
+            background: #4CAF50;
+        }
+
+        .priority-medium {
+            background: #FFC107;
+        }
+
+        .priority-high {
+            background: #F44336;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-small {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s;
+        }
+
+        .btn-view {
+            background: var(--royal-blue);
+            color: white;
+        }
+
+        .btn-view:hover {
+            background: #1a365d;
+        }
+
+        .btn-progress {
+            background: var(--inprogress);
+            color: white;
+        }
+
+        .btn-progress:hover {
+            background: #1e88e5;
+        }
+
+        .btn-resolve {
+            background: var(--resolved);
+            color: white;
+        }
+
+        .btn-resolve:hover {
+            background: #388e3c;
+        }
+
+        .btn-reject {
+            background: var(--rejected);
+            color: white;
+        }
+
+        .btn-reject:hover {
+            background: #d32f2f;
+        }
+
+        /* Complaint Detail Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: modalSlide 0.5s ease;
+        }
+
+        @keyframes modalSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 25px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .complaint-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .info-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .info-item label {
+            display: block;
+            color: #666;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .info-item span {
+            font-weight: 500;
+            color: var(--dark-blue);
+        }
+
+        /* Photos Grid */
+        .photos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .photo-item {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        /* Action Panel */
+        .action-panel {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+
+        .action-panel h3 {
+            margin-bottom: 20px;
+            color: var(--dark-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .action-buttons-large {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-large {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-large:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Status Update Form */
+        .status-update-form {
+            background: #f0f7ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .status-update-form h4 {
+            color: var(--royal-blue);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .update-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* Timeline */
+        .timeline {
+            margin-top: 30px;
+        }
+
+        .timeline-item {
+            padding: 15px;
+            border-left: 3px solid var(--royal-blue);
+            margin-left: 10px;
+            margin-bottom: 15px;
+            background: #f8f9fa;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .timeline-item strong {
+            color: var(--dark-blue);
+        }
+
+        .timeline-item small {
+            color: #666;
+            font-size: 12px;
+            display: block;
+            margin-top: 5px;
+        }
+
+        /* Notification Badge */
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #F44336;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .section-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+
+            .filter-buttons {
+                width: 100%;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+
+            .action-buttons-large {
+                flex-direction: column;
+            }
+
+            .modal-content {
+                width: 95%;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-user-shield"></i>
+                <div class="logo-text">
+                    <h1>Warden Dashboard</h1>
+                    <p>KEC Hostel Complaint Management</p>
+                </div>
+            </div>
+            <div style="position: relative; cursor: pointer;">
+                <i class="fas fa-bell" style="font-size: 24px; color: var(--royal-blue);"></i>
+                <span class="notification-badge" id="notificationCount">0</span>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card" onclick="filterComplaints('pending')">
+                <div class="stat-icon pending-bg">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Pending</h3>
+                    <div class="stat-number" id="pendingCount">0</div>
+                </div>
+            </div>
+
+            <div class="stat-card" onclick="filterComplaints('inprogress')">
+                <div class="stat-icon inprogress-bg">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>In Progress</h3>
+                    <div class="stat-number" id="inprogressCount">0</div>
+                </div>
+            </div>
+
+            <div class="stat-card" onclick="filterComplaints('resolved')">
+                <div class="stat-icon resolved-bg">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Resolved</h3>
+                    <div class="stat-number" id="resolvedCount">0</div>
+                </div>
+            </div>
+
+            <div class="stat-card" onclick="filterComplaints('all')">
+                <div class="stat-icon total-bg">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Total Complaints</h3>
+                    <div class="stat-number" id="totalCount">0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Complaints Table -->
+        <div class="complaints-section">
+            <div class="section-header">
+                <h2><i class="fas fa-comment-medical"></i> All Complaints</h2>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterComplaints('all')">
+                        <i class="fas fa-globe"></i> All
+                    </button>
+                    <button class="filter-btn" onclick="filterComplaints('pending')">
+                        <i class="fas fa-clock"></i> Pending
+                    </button>
+                    <button class="filter-btn" onclick="filterComplaints('inprogress')">
+                        <i class="fas fa-tools"></i> In Progress
+                    </button>
+                    <button class="filter-btn" onclick="filterComplaints('resolved')">
+                        <i class="fas fa-check"></i> Resolved
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Status</th>
+                            <th>Complaint ID</th>
+                            <th>Student</th>
+                            <th>Category</th>
+                            <th>Room</th>
+                            <th>Priority</th>
+                            <th>Submitted</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="complaintsTable">
+                        <!-- Complaints will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Complaint Detail Modal -->
+    <div class="modal" id="complaintModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 style="color: var(--dark-blue); display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-file-medical"></i>
+                    <span id="modalTitle">Complaint Details</span>
+                </h2>
+                <button onclick="closeModal()"
+                    style="background: none; border: none; font-size: 24px; cursor: pointer; color: #666;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="complaint-info-grid">
+                    <div class="info-item">
+                        <label>Complaint ID</label>
+                        <span id="modalComplaintId">-</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Student Name</label>
+                        <span id="modalStudentName">-</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Student ID</label>
+                        <span id="modalStudentId">-</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Room Number</label>
+                        <span id="modalRoom">-</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Contact</label>
+                        <span id="modalContact">-</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Current Status</label>
+                        <span class="status-badge status-pending" id="modalStatus">Pending</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Priority</label>
+                        <span class="priority-badge priority-high" id="modalPriority">High</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Submitted</label>
+                        <span id="modalDate">-</span>
+                    </div>
+                </div>
+
+                <!-- Complaint Details -->
+                <div style="margin: 30px 0;">
+                    <h3
+                        style="color: var(--dark-blue); margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-exclamation-circle"></i> Complaint Details
+                    </h3>
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 8px;">
+                        <h4 id="modalComplaintTitle">-</h4>
+                        <p id="modalComplaintDescription" style="margin-top: 10px; color: #555; line-height: 1.6;">
+                            -
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Photos -->
+                <div>
+                    <h3
+                        style="color: var(--dark-blue); margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-camera"></i> Photo Evidence
+                    </h3>
+                    <div class="photos-grid" id="modalPhotos">
+                        <!-- Photos will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Timeline -->
+                <div class="timeline" id="modalTimeline">
+                    <h3
+                        style="color: var(--dark-blue); margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-history"></i> Status History
+                    </h3>
+                    <!-- Timeline items will be added here -->
+                </div>
+
+                <!-- Action Panel -->
+                <div class="action-panel">
+                    <h3><i class="fas fa-cogs"></i> Update Status</h3>
+                    <div class="action-buttons-large">
+                        <button class="btn-large" style="background: var(--inprogress); color: white;"
+                            onclick="updateStatus('inprogress')">
+                            <i class="fas fa-play-circle"></i> Mark In Progress
+                        </button>
+                        <button class="btn-large" style="background: var(--resolved); color: white;"
+                            onclick="updateStatus('resolved')">
+                            <i class="fas fa-check-circle"></i> Mark Resolved
+                        </button>
+                        <button class="btn-large" style="background: var(--rejected); color: white;"
+                            onclick="updateStatus('rejected')">
+                            <i class="fas fa-times-circle"></i> Reject Complaint
+                        </button>
+                    </div>
+
+                    <!-- Status Update Form -->
+                    <div class="status-update-form">
+                        <h4><i class="fas fa-comment"></i> Add Comment</h4>
+                        <textarea id="statusComment" placeholder="Add update or instructions for student..."></textarea>
+                        <button class="btn-large" style="background: var(--royal-blue); color: white;"
+                            onclick="addStatusUpdate()">
+                            <i class="fas fa-paper-plane"></i> Send Update to Student
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentComplaint = null;
+        let allComplaints = [];
+
+        document.addEventListener('DOMContentLoaded', function () {
+            loadComplaints();
+            updateStats();
+            updateNotificationCount();
+
+            // Auto-refresh every 10 seconds
+            setInterval(() => {
+                loadComplaints();
+                updateNotificationCount();
+            }, 10000);
+        });
+
+        function loadComplaints(filter = 'all') {
+            // Load complaints from localStorage
+            allComplaints = JSON.parse(localStorage.getItem('kec_complaints')) || [];
+
+            // Update table
+            const table = document.getElementById('complaintsTable');
+            table.innerHTML = '';
+
+            let filteredComplaints = allComplaints;
+            if (filter !== 'all') {
+                filteredComplaints = allComplaints.filter(c => c.status === filter);
+            }
+
+            // Sort by date (newest first)
+            filteredComplaints.sort((a, b) => new Date(b.submittedAt) - new Date(a.submittedAt));
+
+            filteredComplaints.forEach(complaint => {
+                const row = document.createElement('tr');
+
+                // Status badge
+                let statusClass = '';
+                let statusText = '';
+                switch (complaint.status) {
+                    case 'pending': statusClass = 'status-pending'; statusText = 'Pending'; break;
+                    case 'inprogress': statusClass = 'status-inprogress'; statusText = 'In Progress'; break;
+                    case 'resolved': statusClass = 'status-resolved'; statusText = 'Resolved'; break;
+                    case 'rejected': statusClass = 'status-rejected'; statusText = 'Rejected'; break;
+                }
+
+                // Priority badge
+                let priorityClass = '';
+                let priorityText = '';
+                switch (complaint.priority) {
+                    case 'low': priorityClass = 'priority-low'; priorityText = 'Low'; break;
+                    case 'medium': priorityClass = 'priority-medium'; priorityText = 'Medium'; break;
+                    case 'high': priorityClass = 'priority-high'; priorityText = 'High'; break;
+                }
+
+                // Format date
+                const date = new Date(complaint.submittedAt);
+                const formattedDate = date.toLocaleDateString('en-IN', {
+                    day: '2-digit',
+                    month: 'short',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+
+                row.innerHTML = `
+                    <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                    <td><strong>${complaint.id}</strong></td>
+                    <td>
+                        <div>${complaint.studentName}</div>
+                        <small style="color: #666;">${complaint.studentId}</small>
+                    </td>
+                    <td>${complaint.category}</td>
+                    <td>${complaint.roomNumber}</td>
+                    <td><span class="priority-badge ${priorityClass}">${priorityText}</span></td>
+                    <td>${formattedDate}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn-small btn-view" onclick="viewComplaint('${complaint.id}')">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                            ${complaint.status === 'pending' ? `
+                                <button class="btn-small btn-progress" onclick="updateStatusDirect('${complaint.id}', 'inprogress')">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            ` : ''}
+                            ${complaint.status === 'inprogress' ? `
+                                <button class="btn-small btn-resolve" onclick="updateStatusDirect('${complaint.id}', 'resolved')">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                            ` : ''}
+                        </div>
+                    </td>
+                `;
+
+                table.appendChild(row);
+            });
+
+            updateStats();
+        }
+
+        function filterComplaints(status) {
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Load filtered complaints
+            loadComplaints(status);
+        }
+
+        function viewComplaint(complaintId) {
+            currentComplaint = allComplaints.find(c => c.id === complaintId);
+            if (!currentComplaint) return;
+
+            // Update modal content
+            document.getElementById('modalComplaintId').textContent = currentComplaint.id;
+            document.getElementById('modalStudentName').textContent = currentComplaint.studentName;
+            document.getElementById('modalStudentId').textContent = currentComplaint.studentId;
+            document.getElementById('modalRoom').textContent = currentComplaint.roomNumber;
+            document.getElementById('modalContact').textContent = currentComplaint.contactNumber;
+            document.getElementById('modalComplaintTitle').textContent = currentComplaint.title;
+            document.getElementById('modalComplaintDescription').textContent = currentComplaint.description;
+
+            // Format date
+            const date = new Date(currentComplaint.submittedAt);
+            document.getElementById('modalDate').textContent = date.toLocaleString('en-IN');
+
+            // Update priority
+            const prioritySpan = document.getElementById('modalPriority');
+            prioritySpan.className = `priority-badge priority-${currentComplaint.priority}`;
+            prioritySpan.textContent = currentComplaint.priority.charAt(0).toUpperCase() + currentComplaint.priority.slice(1);
+
+            // Update status
+            const statusSpan = document.getElementById('modalStatus');
+            let statusText = '';
+            switch (currentComplaint.status) {
+                case 'pending': statusClass = 'status-pending'; statusText = 'Pending'; break;
+                case 'inprogress': statusClass = 'status-inprogress'; statusText = 'In Progress'; break;
+                case 'resolved': statusClass = 'status-resolved'; statusText = 'Resolved'; break;
+                case 'rejected': statusClass = 'status-rejected'; statusText = 'Rejected'; break;
+            }
+            statusSpan.className = `status-badge ${statusClass}`;
+            statusSpan.textContent = statusText;
+
+            // Load photos
+            const photosGrid = document.getElementById('modalPhotos');
+            photosGrid.innerHTML = '';
+
+            if (currentComplaint.photosBase64 && currentComplaint.photosBase64.length > 0) {
+                currentComplaint.photosBase64.forEach((photo, index) => {
+                    const photoItem = document.createElement('div');
+                    photoItem.className = 'photo-item';
+                    photoItem.innerHTML = `
+                        <img src="${photo.data}" alt="Complaint photo ${index + 1}">
+                    `;
+                    photosGrid.appendChild(photoItem);
+                });
+            } else {
+                photosGrid.innerHTML = '<p style="color: #666;">No photos uploaded</p>';
+            }
+
+            // Load timeline
+            loadTimeline();
+
+            // Show modal
+            document.getElementById('complaintModal').style.display = 'block';
+        }
+
+        function loadTimeline() {
+            const timelineContainer = document.getElementById('modalTimeline');
+            // Clear previous content except heading
+            const heading = timelineContainer.querySelector('h3');
+            timelineContainer.innerHTML = '';
+            timelineContainer.appendChild(heading);
+
+            if (currentComplaint.timeline && currentComplaint.timeline.length > 0) {
+                // Sort timeline by date (newest first)
+                const sortedTimeline = [...currentComplaint.timeline].sort((a, b) =>
+                    new Date(b.timestamp || b.date) - new Date(a.timestamp || a.date)
+                );
+
+                sortedTimeline.forEach(item => {
+                    const timelineItem = document.createElement('div');
+                    timelineItem.className = 'timeline-item';
+
+                    timelineItem.innerHTML = `
+                        <strong>${item.action}</strong>
+                        <p style="margin: 5px 0; color: #666;">${item.description}</p>
+                        <small><i class="fas fa-user"></i> ${item.by} • ${item.timestamp}</small>
+                    `;
+
+                    timelineContainer.appendChild(timelineItem);
+                });
+            } else {
+                const noData = document.createElement('p');
+                noData.textContent = 'No timeline updates yet';
+                noData.style.color = '#666';
+                timelineContainer.appendChild(noData);
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('complaintModal').style.display = 'none';
+            currentComplaint = null;
+        }
+
+        function updateStatus(newStatus) {
+            if (!currentComplaint) return;
+            updateStatusDirect(currentComplaint.id, newStatus);
+        }
+
+        function updateStatusDirect(complaintId, newStatus) {
+            const complaint = allComplaints.find(c => c.id === complaintId);
+            if (!complaint) return;
+
+            const comment = document.getElementById('statusComment').value || 'Status updated';
+            const statusMap = {
+                'pending': 'Pending',
+                'inprogress': 'In Progress',
+                'resolved': 'Resolved',
+                'rejected': 'Rejected'
+            };
+
+            // Update complaint status
+            complaint.status = newStatus;
+            complaint.lastUpdated = new Date().toISOString();
+
+            // If resolved, add resolved date
+            if (newStatus === 'resolved') {
+                complaint.resolvedAt = new Date().toISOString();
+            }
+
+            // Add to timeline
+            if (!complaint.timeline) complaint.timeline = [];
+            complaint.timeline.push({
+                action: `Status changed to ${statusMap[newStatus]}`,
+                description: comment,
+                timestamp: new Date().toLocaleString('en-IN'),
+                by: 'Warden'
+            });
+
+            // Update localStorage
+            localStorage.setItem('kec_complaints', JSON.stringify(allComplaints));
+
+            // Show success message
+            alert(`✅ Complaint ${complaintId} marked as ${statusMap[newStatus]}`);
+
+            // Clear comment field
+            document.getElementById('statusComment').value = '';
+
+            // Update UI
+            if (currentComplaint && currentComplaint.id === complaintId) {
+                // Update modal if open
+                const statusSpan = document.getElementById('modalStatus');
+                statusSpan.className = `status-badge status-${newStatus}`;
+                statusSpan.textContent = statusMap[newStatus];
+
+                // Reload timeline
+                loadTimeline();
+            }
+
+            // Reload complaints table
+            loadComplaints();
+
+            // Send notification to student
+            sendStudentNotification(complaintId, newStatus, comment);
+        }
+
+        function addStatusUpdate() {
+            if (!currentComplaint) return;
+
+            const comment = document.getElementById('statusComment').value;
+            if (!comment.trim()) {
+                alert('Please enter a comment');
+                return;
+            }
+
+            // Add to timeline
+            if (!currentComplaint.timeline) currentComplaint.timeline = [];
+            currentComplaint.timeline.push({
+                action: 'Comment Added',
+                description: comment,
+                timestamp: new Date().toLocaleString('en-IN'),
+                by: 'Warden'
+            });
+
+            // Update localStorage
+            const index = allComplaints.findIndex(c => c.id === currentComplaint.id);
+            if (index !== -1) {
+                allComplaints[index] = currentComplaint;
+                localStorage.setItem('kec_complaints', JSON.stringify(allComplaints));
+            }
+
+            // Clear comment field
+            document.getElementById('statusComment').value = '';
+
+            // Reload timeline
+            loadTimeline();
+
+            // Send notification to student
+            sendStudentNotification(currentComplaint.id, 'comment', comment);
+
+            alert('✅ Update sent to student');
+        }
+
+        function updateStats() {
+            const pending = allComplaints.filter(c => c.status === 'pending').length;
+            const inprogress = allComplaints.filter(c => c.status === 'inprogress').length;
+            const resolved = allComplaints.filter(c => c.status === 'resolved').length;
+            const total = allComplaints.length;
+
+            document.getElementById('pendingCount').textContent = pending;
+            document.getElementById('inprogressCount').textContent = inprogress;
+            document.getElementById('resolvedCount').textContent = resolved;
+            document.getElementById('totalCount').textContent = total;
+        }
+
+        function updateNotificationCount() {
+            // Count unread notifications
+            const notifications = JSON.parse(localStorage.getItem('kec_warden_notifications')) || [];
+            const unreadCount = notifications.filter(n => !n.read).length;
+
+            document.getElementById('notificationCount').textContent = unreadCount;
+            document.getElementById('notificationCount').style.display = unreadCount > 0 ? 'flex' : 'none';
+
+            // Mark all as read when dashboard is opened
+            if (unreadCount > 0) {
+                notifications.forEach(n => n.read = true);
+                localStorage.setItem('kec_warden_notifications', JSON.stringify(notifications));
+            }
+        }
+
+        function sendStudentNotification(complaintId, status, comment = '') {
+            const complaint = allComplaints.find(c => c.id === complaintId);
+            if (!complaint) return;
+
+            // Create student notification
+            let studentNotifications = JSON.parse(localStorage.getItem('kec_student_notifications')) || [];
+
+            const notification = {
+                id: Date.now(),
+                complaintId: complaintId,
+                action: status === 'comment' ? 'New Update' : `Status: ${status}`,
+                message: comment || `Your complaint status has been updated to ${status}`,
+                timestamp: new Date().toISOString(),
+                read: false
+            };
+
+            studentNotifications.push(notification);
+            localStorage.setItem('kec_student_notifications', JSON.stringify(studentNotifications));
+
+            console.log(`📱 Notification sent to student ${complaint.studentName}:`);
+            console.log(`   Complaint: ${complaintId}`);
+            console.log(`   Message: ${notification.message}`);
+            console.log('---');
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function (event) {
+            const modal = document.getElementById('complaintModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+
+</html>

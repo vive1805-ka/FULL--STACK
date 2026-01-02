@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Kongu Engineering College</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f8ff;
+        }
+
+        header {
+            background-color: #2a5bd7;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #1a3c8b;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            padding: 5px;
+        }
+
+        nav a:hover {
+            background-color: #ff9800;
+            border-radius: 3px;
+        }
+
+        .container {
+            padding: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            color: #1a3c8b;
+            border-bottom: 2px solid #ff9800;
+            padding-bottom: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        th {
+            background-color: #1a3c8b;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background-color: #f5f9ff;
+        }
+
+        form {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin: 20px 0;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+        }
+
+        button {
+            background-color: #ff9800;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #e68900;
+        }
+
+        footer {
+            background-color: #1a3c8b;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+        }
+
+        .term-box {
+            background-color: white;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid #2a5bd7;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Kongu Engineering College</h1>
+        <p>Perundurai, Erode - Tamil Nadu</p>
+    </header>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#terms">Terms</a>
+        <a href="#table">Calendar</a>
+        <a href="#form">Admission</a>
+    </nav>
+
+    <div class="container">
+        <!-- Home Section -->
+        <div id="home">
+            <h2>Welcome to KEC</h2>
+            <p>Kongu Engineering College is one of the premier engineering institutions in Tamil Nadu, offering quality
+                technical education since 1984.</p>
+        </div>
+
+        <!-- Terms Section -->
+        <div id="terms">
+            <h2>College Terms & Conditions</h2>
+
+            <div class="term-box">
+                <h3>Admission Terms</h3>
+                <p>1. Minimum 60% marks in 12th standard</p>
+                <p>2. Valid entrance exam score required</p>
+                <p>3. Original documents must be submitted</p>
+            </div>
+
+            <div class="term-box">
+                <h3>Academic Terms</h3>
+                <p>1. Minimum 75% attendance required</p>
+                <p>2. Internal marks weightage: 25%</p>
+                <p>3. Regular assessment tests conducted</p>
+            </div>
+
+            <div class="term-box">
+                <h3>Examination Terms</h3>
+                <p>1. No malpractice allowed</p>
+                <p>2. Supplementary exams available</p>
+                <p>3. Revaluation process available</p>
+            </div>
+        </div>
+
+        <!-- Table Section -->
+        <div id="table">
+            <h2>Academic Calendar 2024</h2>
+            <table>
+                <tr>
+                    <th>Semester</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Exams</th>
+                </tr>
+                <tr>
+                    <td>Odd Semester</td>
+                    <td>01 Aug 2024</td>
+                    <td>30 Nov 2024</td>
+                    <td>Dec 2024</td>
+                </tr>
+                <tr>
+                    <td>Even Semester</td>
+                    <td>06 Jan 2025</td>
+                    <td>30 Apr 2025</td>
+                    <td>May 2025</td>
+                </tr>
+                <tr>
+                    <td>Summer Term</td>
+                    <td>01 Jun 2025</td>
+                    <td>15 Jul 2025</td>
+                    <td>Jul 2025</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Form Section -->
+        <div id="form">
+            <h2>Admission Inquiry Form</h2>
+            <form>
+                <label>Full Name:</label>
+                <input type="text" placeholder="Enter your name">
+
+                <label>Email:</label>
+                <input type="email" placeholder="Enter your email">
+
+                <label>Phone:</label>
+                <input type="tel" placeholder="Enter your phone number">
+
+                <label>Course Interested:</label>
+                <select>
+                    <option>Select Course</option>
+                    <option>Computer Science</option>
+                    <option>Mechanical</option>
+                    <option>Civil</option>
+                    <option>ECE</option>
+                    <option>EEE</option>
+                </select>
+
+                <label>Message:</label>
+                <textarea rows="4" placeholder="Your message"></textarea>
+
+                <button type="submit">Submit Application</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>Kongu Engineering College &copy; 2024 | Contact: 04294-226000</p>
+    </footer>
+</body>
+
+</html>

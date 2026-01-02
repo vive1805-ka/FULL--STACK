@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👨‍🎓 Student Registration | KEC Hostel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* Add similar styles to student-login.html for registration */
+        /* For brevity, using simplified version */
+        body {
+            background: linear-gradient(135deg, #0a1931, #1a365d);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #0a1931;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: #2d46b9;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #1a365d;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1><i class="fas fa-user-graduate"></i> Student Registration</h1>
+
+        <form id="registerForm">
+            <div class="form-group">
+                <input type="text" class="form-control" placeholder="Full Name" required>
+            </div>
+
+            <div class="form-group">
+                <input type="text" class="form-control" placeholder="Student ID" required>
+            </div>
+
+            <div class="form-group">
+                <input type="email" class="form-control" placeholder="Email Address" required>
+            </div>
+
+            <div class="form-group">
+                <input type="tel" class="form-control" placeholder="Phone Number" required>
+            </div>
+
+            <div class="form-group">
+                <input type="text" class="form-control" placeholder="Room Number" required>
+            </div>
+
+            <div class="form-group">
+                <input type="password" class="form-control" placeholder="Password" required>
+            </div>
+
+            <div class="form-group">
+                <input type="password" class="form-control" placeholder="Confirm Password" required>
+            </div>
+
+            <button type="submit" class="btn">Register Account</button>
+        </form>
+
+        <p style="text-align: center; margin-top: 20px;">
+            Already have an account? <a href="student-login.html">Login here</a>
+        </p>
+
+        <a href="index.html" style="display: block; text-align: center; margin-top: 20px;">
+            <i class="fas fa-arrow-left"></i> Back to Home
+        </a>
+    </div>
+
+    <script>
+        document.getElementById('registerForm').onsubmit = function (e) {
+            e.preventDefault();
+            alert('Registration successful! Please login with your credentials.');
+            window.location.href = 'student-login.html';
+        };
+    </script>
+</body>
+
+</html>
